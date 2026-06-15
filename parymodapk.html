@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Center</title>
+    <style>
+        body { background: #121212; color: #fff; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: sans-serif; margin: 0; }
+        .box { background: #1e1e1e; padding: 30px; border-radius: 15px; width: 320px; text-align: center; display: none; }
+        .active { display: block; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #333; background: #2c2c2c; color: white; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #007bff; border: none; color: white; font-weight: bold; cursor: pointer; border-radius: 8px; margin-top: 10px; transition: 0.3s; }
+        button:disabled { background: #444; cursor: not-allowed; }
+        .download-btn { background: #28a745; text-decoration: none; display: block; color: white; padding: 12px; border-radius: 8px; font-weight: bold; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+    <div id="page1" class="box active">
+        <h2>Kirish</h2>
+        <input type="email" id="email" placeholder="Email">
+        <input type="password" id="password" placeholder="Parol">
+        <button id="btn" disabled onclick="showPage2()">Create Account</button>
+    </div>
+
+    <div id="page2" class="box">
+        <h1>Tabriklaymiz! 🎉</h1>
+        <p>Hisobingiz yaratildi.</p>
+        <button onclick="showPage3()">Yuklash sahifasiga o'tish</button>
+    </div>
+
+    <div id="page3" class="box">
+        <h2>Party Craft Mod APK</h2>
+        <p>Fayl tayyor, yuklab olishni boshlang:</p>
+        
+        <a href="https://www.mediafire.com/file/3rbv4du6yqpu77w/school-party-craft-mod_1.8.25-an1.com.apk/file" download>
+            Unlock Link 🔐
+        </a>
+    </div>
+
+    <script>
+        const email = document.getElementById('email'), pass = document.getElementById('password'), btn = document.getElementById('btn');
+        const p1 = document.getElementById('page1'), p2 = document.getElementById('page2'), p3 = document.getElementById('page3');
+
+        const check = () => { btn.disabled = !(email.value.trim() && pass.value.trim()); };
+        email.oninput = check; pass.oninput = check;
+
+        function showPage2() { p1.classList.remove('active'); p2.classList.add('active'); }
+        function showPage3() { p2.classList.remove('active'); p3.classList.add('active'); }
+    </script>
+</body>
+</html>
